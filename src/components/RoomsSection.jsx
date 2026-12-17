@@ -25,7 +25,7 @@ export function RoomsSection({ t, onSelectRoom, onOpenPolicy }) {
 
         <div className="projects-list">
           {t.rooms.items.map((room, index) => {
-            const detailHref = `#/kamar/${room.slug}`;
+            const detailHref = `/kamar/${room.slug}`;
             const handleOpenDetail = (event) => {
               event.preventDefault();
               onSelectRoom(room.slug);
@@ -115,7 +115,7 @@ export function RoomsSection({ t, onSelectRoom, onOpenPolicy }) {
         <Reveal as="div" delay={160} className="room-disclaimer-wrap">
           <p className="room-disclaimer">{t.rooms.disclaimer}</p>
           <a
-            href="#/kebijakan-booking"
+            href="/kebijakan-booking"
             className="room-policy-link"
             onClick={(e) => {
               e.preventDefault();

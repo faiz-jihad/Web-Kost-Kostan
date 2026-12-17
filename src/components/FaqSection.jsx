@@ -71,3 +71,4 @@ export function FaqSection({ t }) {
     </section>
   );
 }
+

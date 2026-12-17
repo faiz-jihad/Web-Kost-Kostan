@@ -76,7 +76,7 @@ export function Navbar({ lang, onChangeLang, t, isDetailPage = false, onNavigate
         <div className="nav-container">
           <a
             className="brand"
-            href="#hero"
+            href="/"
             onClick={(e) => handleNavClick(e, '#hero')}
             aria-label={t.nav.backToTop}
           >

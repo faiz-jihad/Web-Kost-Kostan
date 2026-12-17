@@ -17,16 +17,28 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 const STORAGE_KEY = 'kost_h_royani_lang';
 
-function parseRouteFromHash() {
+function parseRouteFromLocation() {
   if (typeof window === 'undefined') return { page: 'home', roomSlug: null };
+
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  const pathRoom = pathname.match(/^\/kamar\/(standar|deluxe)$/i);
+  if (pathRoom) {
+    return { page: 'room', roomSlug: pathRoom[1].toLowerCase() };
+  }
+  if (/^\/kebijakan-booking$/i.test(pathname)) {
+    return { page: 'policy', roomSlug: null };
+  }
+
+  // Backward compatibility for legacy hash URLs (#/kamar/..., #/kebijakan-booking)
   const hash = window.location.hash;
-  const roomMatch = hash.match(/^#\/kamar\/(standar|deluxe)\/?$/i);
-  if (roomMatch) {
-    return { page: 'room', roomSlug: roomMatch[1].toLowerCase() };
+  const hashRoom = hash.match(/^#\/kamar\/(standar|deluxe)\/?$/i);
+  if (hashRoom) {
+    return { page: 'room', roomSlug: hashRoom[1].toLowerCase() };
   }
   if (/^#\/kebijakan-booking\/?$/i.test(hash)) {
     return { page: 'policy', roomSlug: null };
   }
+
   return { page: 'home', roomSlug: null };
 }
 
@@ -40,7 +52,7 @@ export function App() {
     }
   });
 
-  const [route, setRoute] = useState(() => parseRouteFromHash());
+  const [route, setRoute] = useState(() => parseRouteFromLocation());
   const [heroReady, setHeroReady] = useState(false);
   const progressBarRef = useRef(null);
   const t = COPY[lang] || COPY.id;
@@ -53,24 +65,40 @@ export function App() {
   useScrollProgress(progressBarRef);
 
   useEffect(() => {
-    const onHashChange = () => {
-      setRoute(parseRouteFromHash());
+    // Normalize legacy hash routes to clean canonical path URLs
+    const hash = window.location.hash;
+    if (/^#\/(kamar\/(standar|deluxe)|kebijakan-booking)\/?$/i.test(hash)) {
+      const cleanPath = hash.replace(/^#/, '').replace(/\/+$/, '').toLowerCase();
+      window.history.replaceState(null, '', cleanPath);
+      setRoute(parseRouteFromLocation());
+    }
+
+    const onPopOrHash = () => {
+      setRoute(parseRouteFromLocation());
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onPopOrHash);
+    window.addEventListener('hashchange', onPopOrHash);
+    return () => {
+      window.removeEventListener('popstate', onPopOrHash);
+      window.removeEventListener('hashchange', onPopOrHash);
+    };
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
 
     let meta = t.seo.home;
+    let routePath = '/';
     if (route.page === 'room' && route.roomSlug) {
       meta = route.roomSlug === 'deluxe' ? t.seo.deluxe : t.seo.standar;
+      routePath = `/kamar/${route.roomSlug}`;
     } else if (route.page === 'policy') {
       meta = t.seo.policy;
+      routePath = '/kebijakan-booking';
     }
 
     document.title = meta.title;
+    const canonicalUrl = `${window.location.origin}${routePath}`;
 
     const updateMeta = (selector, attr, value) => {
       const el = document.querySelector(selector);
@@ -80,23 +108,17 @@ export function App() {
     updateMeta('meta[name="description"]', 'content', meta.description);
     updateMeta('meta[property="og:title"]', 'content', meta.title);
     updateMeta('meta[property="og:description"]', 'content', meta.description);
+    updateMeta('meta[property="og:url"]', 'content', canonicalUrl);
     updateMeta('meta[name="twitter:title"]', 'content', meta.title);
     updateMeta('meta[name="twitter:description"]', 'content', meta.description);
 
-    // Maintain self-referencing canonical URL dynamically in production
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    const cleanHash =
-      route.page === 'room'
-        ? `#/kamar/${route.roomSlug}`
-        : route.page === 'policy'
-        ? '#/kebijakan-booking'
-        : '';
-    canonical.setAttribute('href', `${window.location.origin}/${cleanHash}`);
+    canonical.setAttribute('href', canonicalUrl);
 
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
@@ -106,18 +128,18 @@ export function App() {
   }, [lang, route, t]);
 
   const handleSelectRoom = useCallback((slug) => {
-    const targetHash = `#/kamar/${slug}`;
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
+    const targetPath = `/kamar/${slug}`;
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
     }
     setRoute({ page: 'room', roomSlug: slug });
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   const handleOpenPolicy = useCallback(() => {
-    const targetHash = '#/kebijakan-booking';
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
+    const targetPath = '/kebijakan-booking';
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
     }
     setRoute({ page: 'policy', roomSlug: null });
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -126,7 +148,7 @@ export function App() {
   const handleNavigateHome = useCallback((sectionHash = '') => {
     setRoute({ page: 'home', roomSlug: null });
     if (sectionHash && sectionHash.startsWith('#') && !sectionHash.startsWith('#/')) {
-      window.history.replaceState(null, '', sectionHash);
+      window.history.pushState(null, '', `/${sectionHash}`);
       window.requestAnimationFrame(() => {
         const target = document.querySelector(sectionHash);
         if (target) {
@@ -136,7 +158,7 @@ export function App() {
         }
       });
     } else {
-      window.history.replaceState(null, '', '#');
+      window.history.pushState(null, '', '/');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, []);

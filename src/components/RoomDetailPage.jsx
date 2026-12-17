@@ -93,7 +93,7 @@ export function RoomDetailPage({ roomSlug, t, onNavigateHome, onSelectRoom, onOp
         <div className="container">
           <div className="detail-breadcrumb-row detail-stagger detail-stagger-1">
             <a
-              href="#/"
+              href="/"
               className="detail-back-link"
               onClick={(e) => {
                 e.preventDefault();
@@ -364,7 +364,7 @@ export function RoomDetailPage({ roomSlug, t, onNavigateHome, onSelectRoom, onOp
                     <span>{formattedRemainingAfterDp}</span>
                   </div>
                   <a
-                    href="#/kebijakan-booking"
+                    href="/kebijakan-booking"
                     className="detail-dp-link"
                     onClick={(e) => {
                       e.preventDefault();
@@ -419,7 +419,7 @@ export function RoomDetailPage({ roomSlug, t, onNavigateHome, onSelectRoom, onOp
 
             <Reveal variant="fade-up" delay={80} className="detail-other-card">
               <a
-                href={`#/kamar/${otherRoom.slug}`}
+                href={`/kamar/${otherRoom.slug}`}
                 className="detail-other-link"
                 onClick={(e) => {
                   e.preventDefault();

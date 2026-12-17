@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://web-kost-kostan.vercel.app/sitemap.xml

@@ -26,7 +26,7 @@ export function BookingPolicyPage({ t, onNavigateHome }) {
         <div className="container">
           <div className="detail-breadcrumb-row detail-stagger detail-stagger-1">
             <a
-              href="#/"
+              href="/"
               className="detail-back-link"
               onClick={(e) => {
                 e.preventDefault();

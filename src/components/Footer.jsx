@@ -67,7 +67,7 @@ export function Footer({
             <div className="footer-header">{t.footer.ratesHeader}</div>
             <a
               className="footer-link"
-              href="#/kamar/standar"
+              href="/kamar/standar"
               onClick={(e) => {
                 e.preventDefault();
                 onSelectRoom('standar');
@@ -77,7 +77,7 @@ export function Footer({
             </a>
             <a
               className="footer-link"
-              href="#/kamar/deluxe"
+              href="/kamar/deluxe"
               onClick={(e) => {
                 e.preventDefault();
                 onSelectRoom('deluxe');
@@ -120,7 +120,7 @@ export function Footer({
             </a>
             <a
               className="footer-link"
-              href="#/kebijakan-booking"
+              href="/kebijakan-booking"
               onClick={(e) => {
                 e.preventDefault();
                 onOpenPolicy();
