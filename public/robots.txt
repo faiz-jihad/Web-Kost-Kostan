@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://web-kost-kostan.vercel.app/sitemap.xml
+Sitemap: https://www.kosthroyani.my.id/sitemap.xml

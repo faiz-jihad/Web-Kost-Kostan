@@ -15,7 +15,7 @@ function resolveSiteUrl() {
     process.env.CF_PAGES_URL,
   ];
   const raw = candidates.find((v) => typeof v === 'string' && v.trim().length > 0);
-  const chosen = (raw || 'https://web-kost-kostan.vercel.app').trim();
+  const chosen = (raw || 'https://www.kosthroyani.my.id').trim();
   return chosen.replace(/\/+$/, '');
 }
 
