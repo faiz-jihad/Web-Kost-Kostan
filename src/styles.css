@@ -2381,6 +2381,107 @@ button:focus-visible {
   border-color: var(--vp-dark);
 }
 
+.faq-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.faq-head-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.faq-head-col h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.2vw, 3.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.faq-list {
+  border-top: 1px solid var(--vp-cream);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--vp-cream);
+}
+
+.faq-q-wrap {
+  margin: 0;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.35rem 0;
+  background: transparent;
+  border: 0;
+  color: var(--vp-dark);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.faq-trigger:hover,
+.faq-item.is-open .faq-trigger {
+  color: var(--vp-gold-deep);
+}
+
+.faq-plus {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(186, 161, 132, 0.55);
+  color: var(--vp-dark);
+  flex-shrink: 0;
+  transition:
+    transform 0.35s var(--ease-vp),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.faq-item.is-open .faq-plus {
+  transform: rotate(45deg);
+  background: var(--vp-dark);
+  border-color: var(--vp-dark);
+  color: var(--vp-white);
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s var(--ease-vp);
+}
+
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-panel-inner p {
+  margin: 0 0 1.35rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--vp-ink-muted);
+}
+
 /* -------------------------------------------------------------------------- */
 /* Bottom CTA Band with Watermark (.section-full.bg)                          */
 /* -------------------------------------------------------------------------- */
@@ -3015,6 +3116,11 @@ button:focus-visible {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
     margin-bottom: 3.5rem;
+  }
+
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
   .detail-content-grid {

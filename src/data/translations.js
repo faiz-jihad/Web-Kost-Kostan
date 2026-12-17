@@ -2,7 +2,29 @@ import { IMAGES } from './kostData';
 
 export const COPY = {
   id: {
-    documentTitle: 'Kost H Royani — Hunian Nyaman di Indramayu',
+    documentTitle: 'Kost H Royani — Kos Nyaman Dekat Stasiun Jatibarang, Indramayu',
+    seo: {
+      home: {
+        title: 'Kost H Royani — Kos Nyaman Dekat Stasiun Jatibarang, Indramayu',
+        description:
+          'Kost H Royani di Perumahan BTN JTB Baru, Jatibarang, Indramayu. Kamar Standar Rp400.000/bln (tanpa WiFi) & Deluxe Rp600.000/bln (dengan WiFi). Dekat Stasiun Jatibarang & Pasar. Maks. 2 orang/kamar, survei gratis tanpa DP.',
+      },
+      standar: {
+        title: 'Kamar Standar Rp400.000/bln — Kost H Royani Jatibarang, Indramayu',
+        description:
+          'Kamar Standar Kost H Royani tarif Rp400.000/bulan di Perumahan BTN JTB Baru, Indramayu. Termasuk air bersih, kasur, sprei, bantal, keamanan & sampah (tanpa WiFi). Maksimal 2 orang/kamar, tersedia diskon sewa 3, 6, dan 12 bulan.',
+      },
+      deluxe: {
+        title: 'Kamar Deluxe Rp600.000/bln (WiFi) — Kost H Royani Jatibarang, Indramayu',
+        description:
+          'Kamar Deluxe Kost H Royani tarif Rp600.000/bulan di Perumahan BTN JTB Baru, Indramayu. Termasuk WiFi, air bersih, kasur, sprei, bantal, keamanan & sampah. Maksimal 2 orang/kamar, tersedia diskon sewa 3, 6, dan 12 bulan.',
+      },
+      policy: {
+        title: 'Kebijakan Booking & DP 25% — Kost H Royani Indramayu',
+        description:
+          'Ketentuan resmi booking kamar dan uang tanda jadi (DP 25%) Kost H Royani Indramayu: Rp100.000 untuk Kamar Standar dan Rp150.000 untuk Kamar Deluxe. Survei kamar gratis tanpa kewajiban DP.',
+      },
+    },
     skipLink: 'Langsung ke konten utama',
     welcome: {
       ariaLabel: 'Memuat halaman Kost H Royani',
@@ -558,9 +580,59 @@ export const COPY = {
         },
       ],
     },
+    faq: {
+      ariaLabel: 'Pertanyaan Umum Kost H Royani',
+      titleBefore: 'Pertanyaan',
+      titleAccent: 'Umum',
+      subtitle: 'Informasi ringkas seputar tarif kamar, fasilitas, lokasi di Jatibarang, serta prosedur survei dan DP.',
+      items: [
+        {
+          q: 'Berapa tarif sewa kamar di Kost H Royani dan apa saja pilihannya?',
+          a: 'Tersedia dua pilihan tarif bulanan: Kamar Standar Rp400.000/bulan dan Kamar Deluxe Rp600.000/bulan. Tersedia juga potongan harga untuk sewa 3 bulan (diskon Rp100.000), 6 bulan (diskon Rp200.000), dan 1 tahun (diskon Rp350.000).',
+        },
+        {
+          q: 'Apakah Kamar Standar Rp400.000 sudah termasuk WiFi?',
+          a: 'Tidak. Kamar Standar Rp400.000/bulan belum termasuk WiFi, namun sudah termasuk air bersih, kasur, sprei, bantal, serta biaya keamanan lingkungan dan sampah. Akses WiFi tersedia pada Kamar Deluxe Rp600.000/bulan.',
+        },
+        {
+          q: 'Berapa kapasitas maksimal penghuni dalam satu kamar?',
+          a: 'Setiap kamar di Kost H Royani memiliki batas kapasitas maksimal 2 orang per kamar.',
+        },
+        {
+          q: 'Bagaimana lokasi Kost H Royani terhadap Stasiun Jatibarang dan Pasar?',
+          a: 'Kost H Royani berlokasi di Perumahan BTN JTB Baru, Jatibarang, Indramayu — berada dalam radius sekitar 600 meter dari Stasiun Jatibarang (JTB) dan sekitar 550 meter dari Pasar Daerah Jatibarang.',
+        },
+        {
+          q: 'Apakah bisa survei dulu dan bagaimana ketentuan DP booking kamar?',
+          a: 'Calon penghuni dapat melakukan survei kamar terlebih dahulu tanpa kewajiban membayar DP. Jika ingin mengamankan kamar sebelum kedatangan, tersedia sistem booking dengan DP 25% dari sewa satu bulan (Rp100.000 untuk Standar atau Rp150.000 untuk Deluxe) yang mengurangi pembayaran bulan pertama.',
+        },
+      ],
+    },
   },
   en: {
-    documentTitle: 'Kost H Royani — Comfortable Living in Indramayu',
+    documentTitle: 'Kost H Royani — Comfortable Living near Jatibarang Station, Indramayu',
+    seo: {
+      home: {
+        title: 'Kost H Royani — Comfortable Living near Jatibarang Station, Indramayu',
+        description:
+          'Kost H Royani in Perumahan BTN JTB Baru, Jatibarang, Indramayu. Standard Room Rp400,000/mo (no WiFi) & Deluxe Room Rp600,000/mo (with WiFi). Near Jatibarang Station & Market. Max 2 guests/room.',
+      },
+      standar: {
+        title: 'Standard Room Rp400,000/mo — Kost H Royani Jatibarang, Indramayu',
+        description:
+          'Standard Room at Kost H Royani for Rp400,000/month in Perumahan BTN JTB Baru, Indramayu. Includes clean water, mattress, sheet, pillow, security & waste (no WiFi). Max 2 guests/room with 3, 6, and 12-month lease discounts.',
+      },
+      deluxe: {
+        title: 'Deluxe Room Rp600,000/mo (WiFi) — Kost H Royani Jatibarang, Indramayu',
+        description:
+          'Deluxe Room at Kost H Royani for Rp600,000/month in Perumahan BTN JTB Baru, Indramayu. Includes WiFi, clean water, mattress, sheet, pillow, security & waste. Max 2 guests/room with 3, 6, and 12-month lease discounts.',
+      },
+      policy: {
+        title: 'Booking & 25% Deposit Policy — Kost H Royani Indramayu',
+        description:
+          'Official booking and 25% deposit (DP) terms for Kost H Royani Indramayu: Rp100,000 for Standard Room and Rp150,000 for Deluxe Room. Free room viewing with no deposit obligation.',
+      },
+    },
     skipLink: 'Skip to main content',
     welcome: {
       ariaLabel: 'Loading Kost H Royani',
@@ -1114,6 +1186,34 @@ export const COPY = {
             'By making a deposit payment, the prospective tenant acknowledges having read, understood, and agreed to Kost H Royani’s booking terms.',
             'For questions, booking confirmation, or further details, please contact management via WhatsApp (087892608549).',
           ],
+        },
+      ],
+    },
+    faq: {
+      ariaLabel: 'Kost H Royani Frequently Asked Questions',
+      titleBefore: 'Frequently Asked',
+      titleAccent: 'Questions',
+      subtitle: 'Quick answers about room rates, amenities, proximity in Jatibarang, viewing, and deposit rules.',
+      items: [
+        {
+          q: 'What are the monthly room rates and options at Kost H Royani?',
+          a: 'There are two monthly room options: Standard Room at Rp400,000/month and Deluxe Room at Rp600,000/month. Long-stay discounts are available for 3 months (save Rp100,000), 6 months (save Rp200,000), and 1 year (save Rp350,000).',
+        },
+        {
+          q: 'Does the Rp400,000 Standard Room include WiFi?',
+          a: 'No. The Standard Room (Rp400,000/month) does not include WiFi, while still covering clean water, mattress, bedsheet, pillow, neighborhood security, and waste fees. WiFi access is included in the Deluxe Room (Rp600,000/month).',
+        },
+        {
+          q: 'What is the maximum occupancy per room?',
+          a: 'Each room at Kost H Royani allows a maximum of 2 guests per room.',
+        },
+        {
+          q: 'How close is Kost H Royani to Jatibarang Station and local markets?',
+          a: 'Kost H Royani is located in Perumahan BTN JTB Baru, Jatibarang, Indramayu — within roughly a 600 m radius of Jatibarang Station (JTB) and a 550 m radius of Jatibarang Regional Market.',
+        },
+        {
+          q: 'Can I view a room before paying a deposit (DP)?',
+          a: 'Yes. Prospective tenants can schedule a free room viewing with no obligation to pay a deposit. To reserve a room before arrival, a 25% deposit of one month’s rent (Rp100,000 for Standard or Rp150,000 for Deluxe) is credited toward your first month’s rent.',
         },
       ],
     },

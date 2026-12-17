@@ -8,6 +8,7 @@ import { AboutSection } from './components/AboutSection';
 import { ScrollySection } from './components/ScrollySection';
 import { AmenitiesSection } from './components/AmenitiesSection';
 import { RoomsSection } from './components/RoomsSection';
+import { FaqSection } from './components/FaqSection';
 import { RoomDetailPage } from './components/RoomDetailPage';
 import { BookingPolicyPage } from './components/BookingPolicyPage';
 import { ClosingSection } from './components/ClosingSection';
@@ -61,14 +62,42 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+
+    let meta = t.seo.home;
     if (route.page === 'room' && route.roomSlug) {
-      const room = t.rooms.items.find((item) => item.slug === route.roomSlug);
-      document.title = room ? `${room.title} — Kost H Royani` : t.documentTitle;
+      meta = route.roomSlug === 'deluxe' ? t.seo.deluxe : t.seo.standar;
     } else if (route.page === 'policy') {
-      document.title = `${t.bookingPolicy.pageTitle} — Kost H Royani`;
-    } else {
-      document.title = t.documentTitle;
+      meta = t.seo.policy;
     }
+
+    document.title = meta.title;
+
+    const updateMeta = (selector, attr, value) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+
+    updateMeta('meta[name="description"]', 'content', meta.description);
+    updateMeta('meta[property="og:title"]', 'content', meta.title);
+    updateMeta('meta[property="og:description"]', 'content', meta.description);
+    updateMeta('meta[name="twitter:title"]', 'content', meta.title);
+    updateMeta('meta[name="twitter:description"]', 'content', meta.description);
+
+    // Maintain self-referencing canonical URL dynamically in production
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    const cleanHash =
+      route.page === 'room'
+        ? `#/kamar/${route.roomSlug}`
+        : route.page === 'policy'
+        ? '#/kebijakan-booking'
+        : '';
+    canonical.setAttribute('href', `${window.location.origin}/${cleanHash}`);
+
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {
@@ -164,6 +193,7 @@ export function App() {
               onSelectRoom={handleSelectRoom}
               onOpenPolicy={handleOpenPolicy}
             />
+            <FaqSection t={t} />
           </main>
           <ClosingSection lang={lang} t={t} />
         </>
