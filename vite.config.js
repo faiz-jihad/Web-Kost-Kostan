@@ -58,9 +58,9 @@ const ROUTE_DEFINITIONS = [
   {
     routePath: '/kamar/deluxe',
     outDir: 'kamar/deluxe',
-    title: 'Kamar Deluxe Rp600.000/bln (WiFi) — Kost H Royani Jatibarang, Indramayu',
+    title: 'Kamar Deluxe Lantai 2 Rp600.000/bln (WiFi & Listrik) — Kost H Royani Indramayu',
     description:
-      'Kamar Deluxe Kost H Royani tarif Rp600.000/bulan di Perumahan BTN JTB Baru, Indramayu. Termasuk WiFi, air bersih, kasur, sprei, bantal, keamanan & sampah. Maksimal 2 orang/kamar, tersedia diskon sewa 3, 6, dan 12 bulan.',
+      'Kamar Deluxe Lantai 2 Kost H Royani tarif Rp600.000/bulan di Perumahan BTN JTB Baru, Indramayu. Ukuran kamar lebih luas, lengkap dengan kasur, sprei, bantal, WiFi, air, listrik, serta keamanan dan sampah termasuk.',
     priority: '0.9',
     changefreq: 'weekly',
     jsonLd: (siteUrl) => ({
@@ -73,16 +73,16 @@ const ROUTE_DEFINITIONS = [
             {
               '@type': 'ListItem',
               position: 2,
-              name: 'Kamar Deluxe',
+              name: 'Kamar Deluxe Lantai 2',
               item: `${siteUrl}/kamar/deluxe`,
             },
           ],
         },
         {
           '@type': 'Offer',
-          name: 'Kamar Deluxe — Kost H Royani',
+          name: 'Kamar Deluxe Lantai 2 — Kost H Royani',
           description:
-            'Kamar Deluxe Rp600.000/bulan di Perumahan BTN JTB Baru, Jatibarang, Indramayu. Termasuk WiFi, air bersih, kasur, sprei, bantal, keamanan lingkungan & sampah. Maksimal 2 orang per kamar.',
+            'Kamar Deluxe Rp600.000/bulan di lantai 2 Perumahan BTN JTB Baru, Indramayu. Ukuran lebih luas dengan kasur, sprei, bantal, WiFi, air, listrik, keamanan lingkungan & sampah. Maksimal 2 orang per kamar.',
           url: `${siteUrl}/kamar/deluxe`,
           price: '600000',
           priceCurrency: 'IDR',

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Users, Wifi, WifiOff } from 'lucide-react';
+import { ArrowUpRight, Layers, Users, Wifi, WifiOff } from 'lucide-react';
 import { waLink } from '../data/kostData';
 import { Reveal } from './Reveal';
 import { SplitTextReveal } from './SplitTextReveal';
@@ -46,7 +46,13 @@ export function RoomsSection({ t, onSelectRoom, onOpenPolicy }) {
                   aria-label={`${t.rooms.viewDetailLabel} — ${room.title}`}
                 >
                   <div className="project-thumbnail">
-                    <img src={room.image} alt={room.imageAlt} loading="lazy" decoding="async" />
+                    <img
+                      src={room.image}
+                      alt={room.imageAlt}
+                      style={room.imagePosition ? { objectPosition: room.imagePosition } : undefined}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
 
                   <div className="project-meta-row">
@@ -71,6 +77,12 @@ export function RoomsSection({ t, onSelectRoom, onOpenPolicy }) {
                     <Users size={13} aria-hidden="true" />
                     <span>{t.rooms.maxGuestsBadge}</span>
                   </span>
+                  {room.isDeluxe && (
+                    <span className="project-floor-pill">
+                      <Layers size={13} aria-hidden="true" />
+                      <span>{t.rooms.deluxeFloorBadge}</span>
+                    </span>
+                  )}
                   <span
                     className={`project-wifi-pill${room.hasWifi ? ' is-on' : ' is-off'}`}
                   >

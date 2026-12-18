@@ -4,6 +4,9 @@ import kostRoomInterior from '../assets/kost-room-interior.jpg';
 import kostBathroom from '../assets/kost-bathroom.jpg';
 import kostRealFront from '../assets/kost-real-front.jpg';
 import kostRealTerrace from '../assets/kost-real-terrace.jpg';
+import deluxeInterior from '../assets/deluxe-interior.jpg';
+import deluxeFront2f from '../assets/deluxe-front-2f.jpg';
+import deluxeBalcony2f from '../assets/deluxe-balcony-2f.jpg';
 
 export const WA_NUMBER = '6287892608549';
 
@@ -34,6 +37,9 @@ export const IMAGES = {
   bathroom: kostBathroom,
   realFront: kostRealFront,
   realTerrace: kostRealTerrace,
+  deluxeInterior,
+  deluxeFront2f,
+  deluxeBalcony2f,
 };
 
 export const LEASE_PLANS = [

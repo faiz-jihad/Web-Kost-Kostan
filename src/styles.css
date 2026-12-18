@@ -1444,6 +1444,7 @@ button:focus-visible {
 }
 
 .project-capacity-pill,
+.project-floor-pill,
 .project-wifi-pill {
   display: inline-flex;
   align-items: center;
@@ -1454,6 +1455,11 @@ button:focus-visible {
   background: var(--vp-cream);
   padding: 0.32rem 0.75rem;
   border-radius: 100rem;
+}
+
+.project-floor-pill {
+  background: rgba(154, 123, 86, 0.14);
+  color: var(--vp-gold-deep);
 }
 
 .project-wifi-pill.is-on {
@@ -1629,6 +1635,19 @@ button:focus-visible {
   object-fit: cover;
   display: block;
   animation: detailGalleryFade 0.65s var(--ease-vp) forwards;
+}
+
+.detail-gallery-stage.is-portrait {
+  background-color: #181917;
+}
+
+.detail-gallery-stage.is-portrait .detail-stage-parallax {
+  height: 100%;
+  margin-top: 0;
+}
+
+.detail-stage-img.is-portrait {
+  object-fit: contain;
 }
 
 .detail-stage-controls {

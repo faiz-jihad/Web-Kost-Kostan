@@ -8,11 +8,14 @@ import {
   ChevronLeft,
   ChevronRight,
   Droplets,
+  Layers,
   MapPin,
+  Maximize2,
   ShieldCheck,
   Users,
   Wifi,
   WifiOff,
+  Zap,
 } from 'lucide-react';
 import {
   calculateLeaseTotal,
@@ -26,8 +29,11 @@ import { Reveal } from './Reveal';
 import { SplitTextReveal } from './SplitTextReveal';
 
 const ICON_MAP = {
+  space: Maximize2,
+  floor: Layers,
   wifi: Wifi,
   water: Droplets,
+  electricity: Zap,
   bedding: BedDouble,
   security: ShieldCheck,
   capacity: Users,
@@ -37,6 +43,9 @@ export function RoomDetailPage({ roomSlug, t, onNavigateHome, onSelectRoom, onOp
   const rooms = t.rooms.items;
   const room = rooms.find((item) => item.slug === roomSlug) || rooms[0];
   const otherRoom = rooms.find((item) => item.slug !== room.slug) || rooms[1];
+  const visibleIncludedItems = t.roomDetail.includedItems.filter(
+    (item) => !item.deluxeOnly || room.isDeluxe
+  );
   const [activePhoto, setActivePhoto] = useState(0);
   const [selectedMonths, setSelectedMonths] = useState(1);
   const stageParallaxRef = useRef(null);
@@ -139,7 +148,7 @@ export function RoomDetailPage({ roomSlug, t, onNavigateHome, onSelectRoom, onOp
         <div className="container">
           <div className="detail-gallery-wrap detail-stagger detail-stagger-3">
             <div
-              className="detail-gallery-stage"
+              className={`detail-gallery-stage${currentSlide.portrait ? ' is-portrait' : ''}`}
               onKeyDown={(e) => {
                 if (e.key === 'ArrowLeft') handlePrev();
                 if (e.key === 'ArrowRight') handleNext();
@@ -152,7 +161,7 @@ export function RoomDetailPage({ roomSlug, t, onNavigateHome, onSelectRoom, onOp
                   key={currentSlide.src}
                   src={currentSlide.src}
                   alt={currentSlide.alt}
-                  className="detail-stage-img"
+                  className={`detail-stage-img${currentSlide.portrait ? ' is-portrait' : ''}`}
                   loading="eager"
                 />
               </div>
@@ -251,7 +260,7 @@ export function RoomDetailPage({ roomSlug, t, onNavigateHome, onSelectRoom, onOp
               <Reveal variant="fade-up" delay={80} className="detail-block">
                 <h3 className="detail-subhead">{t.roomDetail.includedTitle}</h3>
                 <div className="detail-amenity-grid">
-                  {t.roomDetail.includedItems.map((item) => {
+                  {visibleIncludedItems.map((item) => {
                     const isWifiExcluded = item.key === 'wifi' && !room.hasWifi;
                     const Icon = isWifiExcluded ? WifiOff : ICON_MAP[item.key] || ShieldCheck;
                     const title = isWifiExcluded ? t.roomDetail.noWifiRule.title : item.title;
@@ -339,7 +348,7 @@ export function RoomDetailPage({ roomSlug, t, onNavigateHome, onSelectRoom, onOp
                 </div>
 
                 <ul className="detail-booking-list">
-                  {t.roomDetail.includedItems.map((item) => {
+                  {visibleIncludedItems.map((item) => {
                     const isWifiExcluded = item.key === 'wifi' && !room.hasWifi;
                     return (
                       <li key={item.key} className={isWifiExcluded ? 'is-excluded' : undefined}>
@@ -427,7 +436,12 @@ export function RoomDetailPage({ roomSlug, t, onNavigateHome, onSelectRoom, onOp
                 }}
               >
                 <div className="detail-other-thumb">
-                  <img src={otherRoom.image} alt={otherRoom.imageAlt} loading="lazy" />
+                  <img
+                    src={otherRoom.image}
+                    alt={otherRoom.imageAlt}
+                    style={otherRoom.imagePosition ? { objectPosition: otherRoom.imagePosition } : undefined}
+                    loading="lazy"
+                  />
                 </div>
                 <div className="detail-other-info">
                   <span className="project-type">{otherRoom.tierLabel}</span>
