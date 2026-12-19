@@ -120,8 +120,8 @@ export function AboutSection({ t, scrolly }) {
           <Reveal as="dl" variant="fade-up" delay={140} className="about-us-metrics">
             {t.intro.metrics.map((m) => (
               <div key={m.label} className="about-us-metric-item">
-                <dt className="about-us-metric-label">{m.label}</dt>
                 <dd className="about-us-metric-value">{m.value}</dd>
+                <dt className="about-us-metric-label">{m.label}</dt>
                 <dd className="about-us-metric-sub">{m.sub}</dd>
               </div>
             ))}

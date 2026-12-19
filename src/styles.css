@@ -844,19 +844,28 @@ button:focus-visible {
 }
 
 /* -------------------------------------------------------------------------- */
-/* About Us — Editorial Redesign (#tentang)                                   */
+/* About Us — Editorial Redesign (#tentang, All-Device Responsive)            */
 /* -------------------------------------------------------------------------- */
 .about-us-section {
   position: relative;
   z-index: 2;
+  width: 100%;
+  overflow-x: clip;
 }
 
 .about-us-header {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(2rem, 4.5vw, 4.5rem);
-  align-items: end;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.75rem, 4vw, 4.25rem);
+  align-items: start;
+  margin-bottom: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.about-us-title-col,
+.about-us-lead-col,
+.about-us-media-wrap,
+.about-us-pillars-card {
+  min-width: 0;
 }
 
 .about-us-eyebrow {
@@ -868,24 +877,26 @@ button:focus-visible {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--vp-gold-deep);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .about-us-eyebrow::before {
   content: '';
   width: 2rem;
   height: 1px;
+  flex-shrink: 0;
   background: var(--vp-gold-deep);
 }
 
 .about-us-heading {
   font-family: var(--font-heading);
-  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-size: clamp(1.85rem, 3.8vw, 3.2rem);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.025em;
   color: var(--vp-dark);
   margin: 0;
+  overflow-wrap: break-word;
 }
 
 .about-us-heading .accent {
@@ -895,22 +906,24 @@ button:focus-visible {
 .about-us-lead-col {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.35rem;
+  padding-top: 0.35rem;
 }
 
 .about-us-lead {
   font-family: var(--font-heading);
-  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-size: clamp(1.05rem, 1.55vw, 1.35rem);
   line-height: 1.55;
   margin: 0;
-  max-width: 42rem;
+  max-width: 44rem;
   color: var(--vp-dark);
+  overflow-wrap: break-word;
 }
 
 .about-us-actions {
   display: flex;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.15rem 1.4rem;
   flex-wrap: wrap;
 }
 
@@ -934,30 +947,31 @@ button:focus-visible {
 
 .about-us-showcase {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-  gap: clamp(1.75rem, 3.5vw, 3rem);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
 }
 
 .about-us-media-wrap {
-  position: relative;
-  min-height: 25rem;
-  padding-bottom: 2.25rem;
-  padding-right: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
 }
 
 .about-us-photo-main {
   position: relative;
   width: 100%;
-  height: 100%;
-  min-height: 24rem;
+  aspect-ratio: 16 / 10;
   border-radius: 1rem;
   overflow: hidden;
   background: var(--vp-cream);
-  box-shadow: 0 24px 54px -34px rgba(30, 30, 30, 0.35);
+  box-shadow: 0 24px 54px -34px rgba(30, 30, 30, 0.32);
 }
 
 .about-us-photo-main img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -974,30 +988,32 @@ button:focus-visible {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 2.25rem 1.35rem 1.05rem;
-  background: linear-gradient(transparent, rgba(20, 20, 18, 0.7));
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 0.78rem;
+  z-index: 2;
+  padding: 2rem 1.25rem 0.95rem;
+  background: linear-gradient(transparent, rgba(20, 20, 18, 0.72));
+  color: rgba(255, 255, 255, 0.95);
+  font-size: clamp(0.68rem, 0.95vw, 0.78rem);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  line-height: 1.35;
 }
 
 .about-us-photo-inset {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: clamp(9.5rem, 15vw, 12.75rem);
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
   border-radius: 0.85rem;
   overflow: hidden;
   background: var(--vp-white);
-  border: 5px solid var(--vp-bg, #f8f8f8);
-  box-shadow: 0 20px 44px -22px rgba(24, 24, 20, 0.4);
-  z-index: 2;
+  border: 1px solid rgba(186, 161, 132, 0.32);
+  box-shadow: 0 12px 28px -22px rgba(24, 24, 20, 0.28);
 }
 
 .about-us-photo-inset img {
   width: 100%;
+  height: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center 45%;
@@ -1010,54 +1026,58 @@ button:focus-visible {
 }
 
 .about-us-inset-meta {
-  padding: 0.55rem 0.75rem 0.65rem;
+  padding: 0.9rem 1.15rem;
   background: var(--vp-white);
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.2rem;
+  min-width: 0;
 }
 
 .about-us-inset-meta strong {
   font-family: var(--font-heading);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--vp-dark);
 }
 
 .about-us-inset-meta span {
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   color: var(--vp-ink-muted);
+  line-height: 1.4;
 }
 
 .about-us-pillars-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(1.75rem, 3vw, 2.5rem);
+  justify-content: flex-start;
+  padding: clamp(1.4rem, 2.8vw, 2.25rem);
   border-radius: 1rem;
   background: var(--vp-cream);
   border: 1px solid rgba(186, 161, 132, 0.28);
+  width: 100%;
 }
 
 .about-us-pillars-title {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
   font-weight: 500;
   color: var(--vp-dark);
-  margin: 0 0 1.4rem;
+  margin: 0 0 1.25rem;
 }
 
 .about-us-pillars-list {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .about-us-pillar-item {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  gap: 0.85rem;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  gap: 0.8rem;
   align-items: start;
-  padding-top: 1.25rem;
+  padding-top: 1.15rem;
   border-top: 1px solid rgba(129, 93, 50, 0.16);
 }
 
@@ -1069,137 +1089,119 @@ button:focus-visible {
 .about-us-pillar-no {
   font-family: var(--font-accent);
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: var(--vp-gold-deep);
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .about-us-pillar-item h4 {
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.28rem;
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: 0.975rem;
   font-weight: 600;
   color: var(--vp-dark);
+  line-height: 1.3;
 }
 
 .about-us-pillar-item p {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.58;
+  font-size: 0.875rem;
+  line-height: 1.55;
   color: var(--vp-ink-muted);
 }
 
+/* Hairline Metric Grid using 1px gap (zero stray borders on ANY viewport) */
 .about-us-metrics {
-  margin: clamp(2.5rem, 4.5vw, 3.75rem) 0 0;
+  margin: clamp(2rem, 4vw, 3.25rem) 0 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid rgba(30, 30, 30, 0.12);
-  border-bottom: 1px solid rgba(30, 30, 30, 0.12);
+  gap: 1px;
+  background: rgba(30, 30, 30, 0.12);
+  border: 1px solid rgba(30, 30, 30, 0.12);
+  border-radius: 0.85rem;
+  overflow: hidden;
 }
 
 .about-us-metric-item {
   display: flex;
-  flex-direction: column-reverse;
-  padding: 1.6rem 1.35rem;
-  border-right: 1px solid rgba(30, 30, 30, 0.1);
-  transition: background-color 0.28s ease;
-}
-
-.about-us-metric-item:last-child {
-  border-right: 0;
+  flex-direction: column;
+  padding: clamp(1.1rem, 2vw, 1.55rem);
+  background: var(--vp-white);
+  min-width: 0;
+  transition: background-color 0.25s ease;
 }
 
 .about-us-metric-item:hover {
-  background: rgba(237, 235, 228, 0.45);
+  background: rgba(237, 235, 228, 0.65);
 }
 
 .about-us-metric-value {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--vp-dark);
-  line-height: 1.1;
-  order: 3;
+  line-height: 1.15;
 }
 
 .about-us-metric-label {
-  margin: 0.45rem 0 0.15rem;
-  font-size: 0.85rem;
+  margin: 0.4rem 0 0.15rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: var(--vp-gold-deep);
-  order: 2;
+  line-height: 1.3;
 }
 
 .about-us-metric-sub {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--vp-ink-muted);
-  order: 1;
+  line-height: 1.35;
 }
 
-@media (max-width: 991px) {
+@media (max-width: 1024px) {
   .about-us-header,
   .about-us-showcase {
     grid-template-columns: 1fr;
   }
 
-  .about-us-media-wrap {
-    min-height: 21rem;
-    padding-bottom: 1.75rem;
-    padding-right: 1.25rem;
-  }
-
-  .about-us-photo-main {
-    min-height: 19rem;
-    aspect-ratio: 16 / 10;
-  }
-
   .about-us-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .about-us-metric-item:nth-child(2) {
-    border-right: 0;
-  }
-
-  .about-us-metric-item:nth-child(1),
-  .about-us-metric-item:nth-child(2) {
-    border-bottom: 1px solid rgba(30, 30, 30, 0.1);
   }
 }
 
 @media (max-width: 640px) {
-  .about-us-media-wrap {
-    padding-right: 0;
-    padding-bottom: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    min-height: auto;
+  .about-us-photo-main {
+    aspect-ratio: 4 / 3;
+    border-radius: 0.85rem;
   }
 
-  .about-us-photo-main {
-    min-height: 15rem;
+  .about-us-photo-caption {
+    padding: 1.75rem 1rem 0.8rem;
   }
 
   .about-us-photo-inset {
-    position: relative;
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+
+  .about-us-inset-meta {
+    padding: 0.7rem 0.9rem;
+  }
+
+  .about-us-actions .btn-round {
     width: 100%;
-    border-width: 0;
-    display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    align-items: center;
   }
 
-  .about-us-photo-inset img {
-    height: 100%;
-    aspect-ratio: 1 / 1;
+  .about-us-actions .btn {
+    width: 100%;
+    justify-content: center;
   }
+}
 
-  .about-us-metric-item {
-    padding: 1.2rem 0.9rem;
+@media (max-width: 400px) {
+  .about-us-metrics {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -4079,14 +4081,5 @@ button:focus-visible {
 
   .about-us-metrics {
     grid-template-columns: 1fr;
-  }
-
-  .about-us-metric-item {
-    border-right: 0;
-    border-bottom: 1px solid rgba(30, 30, 30, 0.1);
-  }
-
-  .about-us-metric-item:last-child {
-    border-bottom: 0;
   }
 }
