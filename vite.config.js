@@ -3,6 +3,13 @@ import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import {
+  buildLlmsFullTxt,
+  buildLlmsTxt,
+  buildRobotsTxt,
+  buildStaticFallbackHtml,
+  ROUTE_DEFINITIONS,
+} from './scripts/seoArtifacts.mjs';
 
 function resolveSiteUrl() {
   const candidates = [
@@ -18,105 +25,6 @@ function resolveSiteUrl() {
   const chosen = (raw || 'https://www.kosthroyani.my.id').trim();
   return chosen.replace(/\/+$/, '');
 }
-
-const ROUTE_DEFINITIONS = [
-  {
-    routePath: '/kamar/standar',
-    outDir: 'kamar/standar',
-    title: 'Kamar Standar Rp400.000/bln — Kost H Royani Jatibarang, Indramayu',
-    description:
-      'Kamar Standar Kost H Royani tarif Rp400.000/bulan di Perumahan BTN JTB Baru, Indramayu. Termasuk air bersih, kasur, sprei, bantal, keamanan & sampah (tanpa WiFi). Maksimal 2 orang/kamar, tersedia diskon sewa 3, 6, dan 12 bulan.',
-    priority: '0.9',
-    changefreq: 'weekly',
-    jsonLd: (siteUrl) => ({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${siteUrl}/` },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Kamar Standar',
-              item: `${siteUrl}/kamar/standar`,
-            },
-          ],
-        },
-        {
-          '@type': 'Offer',
-          name: 'Kamar Standar — Kost H Royani',
-          description:
-            'Kamar Standar Rp400.000/bulan di Perumahan BTN JTB Baru, Jatibarang, Indramayu. Termasuk air bersih, kasur, sprei, bantal, keamanan lingkungan & sampah (tanpa WiFi). Maksimal 2 orang per kamar.',
-          url: `${siteUrl}/kamar/standar`,
-          price: '400000',
-          priceCurrency: 'IDR',
-        },
-      ],
-    }),
-  },
-  {
-    routePath: '/kamar/deluxe',
-    outDir: 'kamar/deluxe',
-    title: 'Kamar Deluxe Lantai 2 Rp600.000/bln (WiFi & Listrik) — Kost H Royani Indramayu',
-    description:
-      'Kamar Deluxe Lantai 2 Kost H Royani tarif Rp600.000/bulan di Perumahan BTN JTB Baru, Indramayu. Ukuran kamar lebih luas, lengkap dengan kasur, sprei, bantal, WiFi, air, listrik, serta keamanan dan sampah termasuk.',
-    priority: '0.9',
-    changefreq: 'weekly',
-    jsonLd: (siteUrl) => ({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${siteUrl}/` },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Kamar Deluxe Lantai 2',
-              item: `${siteUrl}/kamar/deluxe`,
-            },
-          ],
-        },
-        {
-          '@type': 'Offer',
-          name: 'Kamar Deluxe Lantai 2 — Kost H Royani',
-          description:
-            'Kamar Deluxe Rp600.000/bulan di lantai 2 Perumahan BTN JTB Baru, Indramayu. Ukuran lebih luas dengan kasur, sprei, bantal, WiFi, air, listrik, keamanan lingkungan & sampah. Maksimal 2 orang per kamar.',
-          url: `${siteUrl}/kamar/deluxe`,
-          price: '600000',
-          priceCurrency: 'IDR',
-        },
-      ],
-    }),
-  },
-  {
-    routePath: '/kebijakan-booking',
-    outDir: 'kebijakan-booking',
-    title: 'Kebijakan Booking & DP 25% — Kost H Royani Indramayu',
-    description:
-      'Ketentuan resmi booking kamar dan uang tanda jadi (DP 25%) Kost H Royani Indramayu: Rp100.000 untuk Kamar Standar dan Rp150.000 untuk Kamar Deluxe. Survei kamar gratis tanpa kewajiban DP.',
-    priority: '0.7',
-    changefreq: 'monthly',
-    jsonLd: (siteUrl) => ({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${siteUrl}/` },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Kebijakan Booking & DP',
-              item: `${siteUrl}/kebijakan-booking`,
-            },
-          ],
-        },
-      ],
-    }),
-  },
-];
 
 function escapeHtmlAttr(str) {
   return String(str)
@@ -157,37 +65,46 @@ function buildSitemapXml(siteUrl, lastmod) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${itemsXml}\n</urlset>\n`;
 }
 
-function buildRobotsTxt(siteUrl) {
-  return `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
-}
-
 function seoStaticPlugin() {
   const siteUrl = resolveSiteUrl();
+  const lastmod = new Date().toISOString().slice(0, 10);
   let outDirPath = 'dist';
+  let isBuild = false;
 
   return {
     name: 'kost-h-royani-seo-static',
     configResolved(config) {
       outDirPath = config.build.outDir || 'dist';
+      isBuild = config.command === 'build';
     },
     transformIndexHtml(html) {
-      return html.replace(/__SITE_URL__/g, siteUrl);
+      return html.replace(/__SITE_URL__/g, siteUrl).replace(/__LASTMOD__/g, lastmod);
     },
     closeBundle() {
       const distRoot = path.resolve(process.cwd(), outDirPath);
       const indexHtmlPath = path.join(distRoot, 'index.html');
       if (!fs.existsSync(indexHtmlPath)) return;
 
-      const baseHtml = fs.readFileSync(indexHtmlPath, 'utf8').replace(/__SITE_URL__/g, siteUrl);
-      fs.writeFileSync(indexHtmlPath, baseHtml, 'utf8');
+      const baseTemplate = fs
+        .readFileSync(indexHtmlPath, 'utf8')
+        .replace(/__SITE_URL__/g, siteUrl)
+        .replace(/__LASTMOD__/g, lastmod);
 
-      // Generate dedicated static index.html per route with route-specific meta, canonical & JSON-LD
+      const injectSnapshot = (html, key) =>
+        html.replace(
+          /<div id="root"><\/div>/i,
+          `<div id="root">${buildStaticFallbackHtml(key, siteUrl)}</div>`
+        );
+
+      fs.writeFileSync(indexHtmlPath, injectSnapshot(baseTemplate, 'home'), 'utf8');
+
+      // Generate dedicated static index.html per route with route-specific meta, canonical, JSON-LD & AEO HTML snapshot
       for (const route of ROUTE_DEFINITIONS) {
         const canonical = `${siteUrl}${route.routePath}`;
         const safeTitle = escapeHtmlAttr(route.title);
         const safeDesc = escapeHtmlAttr(route.description);
 
-        let routeHtml = baseHtml
+        let routeHtml = baseTemplate
           .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
           .replace(
             /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
@@ -219,8 +136,10 @@ function seoStaticPlugin() {
           )
           .replace(
             /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
-            `<script type="application/ld+json">${JSON.stringify(route.jsonLd(siteUrl))}</script>`
+            `<script type="application/ld+json">${JSON.stringify(route.jsonLd(siteUrl, lastmod))}</script>`
           );
+
+        routeHtml = injectSnapshot(routeHtml, route.key);
 
         const targetDir = path.join(distRoot, route.outDir);
         fs.mkdirSync(targetDir, { recursive: true });
@@ -228,7 +147,7 @@ function seoStaticPlugin() {
       }
 
       // Generate noindex 404.html to avoid soft-404 indexing
-      const notFoundHtml = baseHtml
+      const notFoundHtml = baseTemplate
         .replace(/<title>[\s\S]*?<\/title>/, '<title>Halaman Tidak Ditemukan — Kost H Royani</title>')
         .replace(
           /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
@@ -236,13 +155,26 @@ function seoStaticPlugin() {
         );
       fs.writeFileSync(path.join(distRoot, '404.html'), notFoundHtml, 'utf8');
 
-      // Generate sitemap.xml and robots.txt in dist (and keep public/ in sync)
-      const lastmod = new Date().toISOString().slice(0, 10);
+      // Generate sitemap.xml, robots.txt, llms.txt & llms-full.txt in dist (and sync public/ on build)
       const sitemapXml = buildSitemapXml(siteUrl, lastmod);
       const robotsTxt = buildRobotsTxt(siteUrl);
+      const llmsTxt = buildLlmsTxt(siteUrl, lastmod);
+      const llmsFullTxt = buildLlmsFullTxt(siteUrl, lastmod);
 
       fs.writeFileSync(path.join(distRoot, 'sitemap.xml'), sitemapXml, 'utf8');
       fs.writeFileSync(path.join(distRoot, 'robots.txt'), robotsTxt, 'utf8');
+      fs.writeFileSync(path.join(distRoot, 'llms.txt'), llmsTxt, 'utf8');
+      fs.writeFileSync(path.join(distRoot, 'llms-full.txt'), llmsFullTxt, 'utf8');
+
+      if (isBuild) {
+        const publicDir = path.resolve(process.cwd(), 'public');
+        if (fs.existsSync(publicDir)) {
+          fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf8');
+          fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf8');
+          fs.writeFileSync(path.join(publicDir, 'llms.txt'), llmsTxt, 'utf8');
+          fs.writeFileSync(path.join(publicDir, 'llms-full.txt'), llmsFullTxt, 'utf8');
+        }
+      }
     },
   };
 }

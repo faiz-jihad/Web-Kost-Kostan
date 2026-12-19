@@ -7,7 +7,7 @@ export const COPY = {
       home: {
         title: 'Kost H Royani — Kos Nyaman Dekat Stasiun Jatibarang, Indramayu',
         description:
-          'Kost H Royani di Perumahan BTN JTB Baru, Jatibarang, Indramayu. Kamar Standar Rp400.000/bln (tanpa WiFi) & Deluxe Rp600.000/bln (dengan WiFi). Dekat Stasiun Jatibarang & Pasar. Maks. 2 orang/kamar, survei gratis tanpa DP.',
+          'Kost H Royani di Perumahan BTN JTB Baru, Jatibarang, Indramayu. Kamar Standar Rp400.000/bln (tanpa WiFi) & Deluxe Lantai 2 Rp600.000/bln (lebih luas, WiFi & listrik). Dekat Stasiun Jatibarang & Pasar. Maks. 2 orang/kamar, survei gratis tanpa DP.',
       },
       standar: {
         title: 'Kamar Standar Rp400.000/bln — Kost H Royani Jatibarang, Indramayu',
@@ -219,6 +219,23 @@ export const COPY = {
       deluxeFloorBadge: 'Lantai 2 · Lebih Luas',
       noWifiBadge: 'Tanpa WiFi',
       wifiIncludedBadge: 'WiFi & Listrik',
+      comparison: {
+        title: 'Ringkasan Perbandingan Tipe Kamar',
+        subtitle: 'Fakta cepat perbandingan Kamar Standar dan Kamar Deluxe di Kost H Royani, Indramayu.',
+        caption: 'Tabel perbandingan tarif, fasilitas, dan ketentuan Kamar Standar vs Kamar Deluxe Kost H Royani',
+        headers: ['Spesifikasi / Fasilitas', 'Kamar Standar', 'Kamar Deluxe'],
+        rows: [
+          { label: 'Tarif 1 Bulan', standar: 'Rp400.000 / bulan', deluxe: 'Rp600.000 / bulan' },
+          { label: 'Posisi & Ukuran', standar: 'Tipe Standar', deluxe: 'Lantai 2 · Ukuran lebih luas' },
+          { label: 'WiFi', standar: 'Tidak termasuk (Tanpa WiFi)', deluxe: 'Termasuk WiFi' },
+          { label: 'Listrik', standar: 'Konfirmasi pengelola', deluxe: 'Termasuk listrik kamar' },
+          { label: 'Air, Kasur, Sprei & Bantal', standar: 'Termasuk', deluxe: 'Termasuk' },
+          { label: 'Keamanan & Sampah', standar: 'Termasuk', deluxe: 'Termasuk' },
+          { label: 'Kapasitas Maksimal', standar: 'Maks. 2 orang / kamar', deluxe: 'Maks. 2 orang / kamar' },
+          { label: 'DP Booking (25% / 1 bln)', standar: 'Rp100.000 (sisa Rp300.000)', deluxe: 'Rp150.000 (sisa Rp450.000)' },
+          { label: 'Diskon Sewa 3 / 6 / 12 Bln', standar: '−Rp100rb / −Rp200rb / −Rp350rb', deluxe: '−Rp100rb / −Rp200rb / −Rp350rb' },
+        ],
+      },
       items: [
         {
           id: 'standar',
@@ -608,23 +625,31 @@ export const COPY = {
       items: [
         {
           q: 'Berapa tarif sewa kamar di Kost H Royani dan apa saja pilihannya?',
-          a: 'Tersedia dua pilihan tarif bulanan: Kamar Standar Rp400.000/bulan dan Kamar Deluxe Rp600.000/bulan. Tersedia juga potongan harga untuk sewa 3 bulan (diskon Rp100.000), 6 bulan (diskon Rp200.000), dan 1 tahun (diskon Rp350.000).',
+          a: 'Kost H Royani menyediakan dua pilihan tarif bulanan: Kamar Standar Rp400.000/bulan dan Kamar Deluxe Rp600.000/bulan (lantai 2, lebih luas). Tersedia juga potongan harga untuk sewa 3 bulan (diskon Rp100.000), 6 bulan (diskon Rp200.000), dan 1 tahun (diskon Rp350.000).',
         },
         {
-          q: 'Apakah Kamar Standar Rp400.000 sudah termasuk WiFi?',
-          a: 'Tidak. Kamar Standar Rp400.000/bulan belum termasuk WiFi, namun sudah termasuk air bersih, kasur, sprei, bantal, serta biaya keamanan lingkungan dan sampah. Akses WiFi tersedia pada Kamar Deluxe Rp600.000/bulan.',
+          q: 'Apa perbedaan Kamar Standar Rp400.000 dan Kamar Deluxe Rp600.000?',
+          a: 'Kamar Deluxe Rp600.000/bulan berada di lantai 2 dengan ukuran kamar lebih luas, serta sudah termasuk WiFi, listrik, air bersih, kasur, sprei, bantal, keamanan, dan sampah. Kamar Standar Rp400.000/bulan tidak termasuk WiFi, namun mencakup air bersih, kasur, sprei, bantal, keamanan lingkungan, dan sampah.',
+        },
+        {
+          q: 'Apakah Kamar Deluxe sudah termasuk WiFi, listrik, dan berada di lantai berapa?',
+          a: 'Ya. Kamar Deluxe Kost H Royani berada di lantai 2 dengan ukuran lebih luas serta sudah termasuk WiFi, listrik, air bersih, kasur, sprei, bantal, dan biaya keamanan serta sampah lingkungan.',
         },
         {
           q: 'Berapa kapasitas maksimal penghuni dalam satu kamar?',
-          a: 'Setiap kamar di Kost H Royani memiliki batas kapasitas maksimal 2 orang per kamar.',
+          a: 'Setiap kamar di Kost H Royani memiliki batas kapasitas hunian maksimal 2 orang per kamar.',
         },
         {
-          q: 'Bagaimana lokasi Kost H Royani terhadap Stasiun Jatibarang dan Pasar?',
-          a: 'Kost H Royani berlokasi di Perumahan BTN JTB Baru, Jatibarang, Indramayu — berada dalam radius sekitar 600 meter dari Stasiun Jatibarang (JTB) dan sekitar 550 meter dari Pasar Daerah Jatibarang.',
+          q: 'Di mana lokasi Kost H Royani dan seberapa dekat ke Stasiun Jatibarang?',
+          a: 'Kost H Royani berlokasi di Perumahan BTN JTB Baru, Jatibarang, Indramayu, Jawa Barat — dalam radius sekitar 600 meter (~5 menit) dari Stasiun Jatibarang (JTB), sekitar 550 meter dari Pasar Daerah Jatibarang, dan sekitar 400–500 meter dari Yogya Dept. Store, Alun-Alun Jatibarang, Puskesmas, serta RS Zam-Zam.',
         },
         {
           q: 'Apakah bisa survei dulu dan bagaimana ketentuan DP booking kamar?',
-          a: 'Calon penghuni dapat melakukan survei kamar terlebih dahulu tanpa kewajiban membayar DP. Jika ingin mengamankan kamar sebelum kedatangan, tersedia sistem booking dengan DP 25% dari sewa satu bulan (Rp100.000 untuk Standar atau Rp150.000 untuk Deluxe) yang mengurangi pembayaran bulan pertama.',
+          a: 'Ya, calon penghuni dapat survei kamar gratis terlebih dahulu tanpa kewajiban membayar DP. Jika ingin mengamankan kamar sebelum kedatangan, tersedia sistem booking dengan DP 25% dari sewa satu bulan (Rp100.000 untuk Standar atau Rp150.000 untuk Deluxe) yang langsung memotong pembayaran sewa bulan pertama.',
+        },
+        {
+          q: 'Bagaimana cara menanyakan ketersediaan atau memesan kamar di Kost H Royani?',
+          a: 'Calon penghuni — baik mahasiswa maupun pekerja — dapat menghubungi pengelola Kost H Royani langsung melalui WhatsApp resmi di +62 878-9260-8549 atau meninjau titik lokasi resmi di Google Maps sebelum berkunjung.',
         },
       ],
     },
@@ -635,7 +660,7 @@ export const COPY = {
       home: {
         title: 'Kost H Royani — Comfortable Living near Jatibarang Station, Indramayu',
         description:
-          'Kost H Royani in Perumahan BTN JTB Baru, Jatibarang, Indramayu. Standard Room Rp400,000/mo (no WiFi) & Deluxe Room Rp600,000/mo (with WiFi). Near Jatibarang Station & Market. Max 2 guests/room.',
+          'Kost H Royani in Perumahan BTN JTB Baru, Jatibarang, Indramayu. Standard Room Rp400,000/mo (no WiFi) & 2nd Floor Deluxe Room Rp600,000/mo (more spacious, WiFi & electricity included). Near Jatibarang Station & Market. Max 2 guests/room.',
       },
       standar: {
         title: 'Standard Room Rp400,000/mo — Kost H Royani Jatibarang, Indramayu',
@@ -848,6 +873,23 @@ export const COPY = {
       deluxeFloorBadge: '2nd Floor · More Spacious',
       noWifiBadge: 'No WiFi',
       wifiIncludedBadge: 'WiFi & Electricity',
+      comparison: {
+        title: 'Quick Room Tier Comparison',
+        subtitle: 'Side-by-side summary of Standard Room and Deluxe Room specs at Kost H Royani, Indramayu.',
+        caption: 'Comparison table of monthly rates, facilities, and occupancy terms for Standard vs Deluxe Rooms at Kost H Royani',
+        headers: ['Specification / Feature', 'Standard Room', 'Deluxe Room'],
+        rows: [
+          { label: '1-Month Rate', standar: 'Rp400,000 / month', deluxe: 'Rp600,000 / month' },
+          { label: 'Floor & Room Size', standar: 'Standard tier', deluxe: '2nd Floor · More spacious' },
+          { label: 'WiFi Access', standar: 'Not included (No WiFi)', deluxe: 'WiFi included' },
+          { label: 'Electricity', standar: 'Confirm with management', deluxe: 'Electricity included' },
+          { label: 'Water, Mattress, Sheet & Pillow', standar: 'Included', deluxe: 'Included' },
+          { label: 'Security & Waste Fees', standar: 'Included', deluxe: 'Included' },
+          { label: 'Max. Occupancy', standar: 'Max. 2 guests / room', deluxe: 'Max. 2 guests / room' },
+          { label: 'Booking Deposit (25% / 1 mo)', standar: 'Rp100,000 (bal. Rp300,000)', deluxe: 'Rp150,000 (bal. Rp450,000)' },
+          { label: 'Long-Stay Discounts (3 / 6 / 12 mo)', standar: '−Rp100k / −Rp200k / −Rp350k', deluxe: '−Rp100k / −Rp200k / −Rp350k' },
+        ],
+      },
       items: [
         {
           id: 'standar',
@@ -1237,23 +1279,31 @@ export const COPY = {
       items: [
         {
           q: 'What are the monthly room rates and options at Kost H Royani?',
-          a: 'There are two monthly room options: Standard Room at Rp400,000/month and Deluxe Room at Rp600,000/month. Long-stay discounts are available for 3 months (save Rp100,000), 6 months (save Rp200,000), and 1 year (save Rp350,000).',
+          a: 'Kost H Royani offers two monthly tiers: Standard Room at Rp400,000/month and 2nd Floor Deluxe Room at Rp600,000/month (more spacious). Long-stay discounts apply for 3 months (save Rp100,000), 6 months (save Rp200,000), and 1 year (save Rp350,000).',
         },
         {
-          q: 'Does the Rp400,000 Standard Room include WiFi?',
-          a: 'No. The Standard Room (Rp400,000/month) does not include WiFi, while still covering clean water, mattress, bedsheet, pillow, neighborhood security, and waste fees. WiFi access is included in the Deluxe Room (Rp600,000/month).',
+          q: 'What is the difference between Standard Room (Rp400,000) and Deluxe Room (Rp600,000)?',
+          a: 'The 2nd Floor Deluxe Room (Rp600,000/month) offers a more spacious room layout and includes WiFi, electricity, clean water, mattress, sheet, pillow, security, and waste fees. The Standard Room (Rp400,000/month) does not include WiFi, while covering clean water, mattress, sheet, pillow, security, and waste fees.',
+        },
+        {
+          q: 'Does the Deluxe Room include WiFi and electricity, and which floor is it on?',
+          a: 'Yes. The Deluxe Room at Kost H Royani is located on the 2nd floor with a larger room layout, and includes WiFi, electricity, clean water, mattress, sheet, pillow, neighborhood security, and waste fees.',
         },
         {
           q: 'What is the maximum occupancy per room?',
-          a: 'Each room at Kost H Royani allows a maximum of 2 guests per room.',
+          a: 'Each room at Kost H Royani allows a maximum occupancy of 2 guests per room.',
         },
         {
-          q: 'How close is Kost H Royani to Jatibarang Station and local markets?',
-          a: 'Kost H Royani is located in Perumahan BTN JTB Baru, Jatibarang, Indramayu — within roughly a 600 m radius of Jatibarang Station (JTB) and a 550 m radius of Jatibarang Regional Market.',
+          q: 'Where is Kost H Royani located and how close is it to Jatibarang Station?',
+          a: 'Kost H Royani is located in Perumahan BTN JTB Baru, Jatibarang, Indramayu, West Java — within roughly a 600 m radius (~5 min) of Jatibarang Station (JTB), 550 m of Jatibarang Regional Market, and 400–500 m of Yogya Dept. Store, Jatibarang Square, Puskesmas, and Zam-Zam Hospital.',
         },
         {
           q: 'Can I view a room before paying a deposit (DP)?',
-          a: 'Yes. Prospective tenants can schedule a free room viewing with no obligation to pay a deposit. To reserve a room before arrival, a 25% deposit of one month’s rent (Rp100,000 for Standard or Rp150,000 for Deluxe) is credited toward your first month’s rent.',
+          a: 'Yes. Prospective tenants can view a room for free with no deposit required. To reserve a room before arrival, a 25% deposit of one month’s rent (Rp100,000 for Standard or Rp150,000 for Deluxe) is deducted directly from your first month’s rent.',
+        },
+        {
+          q: 'How can I check room availability or book a room at Kost H Royani?',
+          a: 'Prospective tenants — both students and working professionals — can contact Kost H Royani management directly via official WhatsApp at +62 878-9260-8549 or open the verified location pin on Google Maps before visiting.',
         },
       ],
     },

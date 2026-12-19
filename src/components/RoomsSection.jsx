@@ -124,6 +124,34 @@ export function RoomsSection({ t, onSelectRoom, onOpenPolicy }) {
           })}
         </div>
 
+        <Reveal as="div" delay={140} className="room-comparison-box">
+          <div className="room-comparison-head">
+            <h3>{t.rooms.comparison.title}</h3>
+            <p>{t.rooms.comparison.subtitle}</p>
+          </div>
+          <div className="policy-table-wrap">
+            <table className="policy-table room-comparison-table">
+              <caption className="sr-only">{t.rooms.comparison.caption}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{t.rooms.comparison.headers[0]}</th>
+                  <th scope="col">{t.rooms.comparison.headers[1]}</th>
+                  <th scope="col">{t.rooms.comparison.headers[2]}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {t.rooms.comparison.rows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    <td>{row.standar}</td>
+                    <td className="room-comparison-deluxe">{row.deluxe}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
         <Reveal as="div" delay={160} className="room-disclaimer-wrap">
           <p className="room-disclaimer">{t.rooms.disclaimer}</p>
           <a

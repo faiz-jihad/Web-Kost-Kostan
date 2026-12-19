@@ -216,24 +216,24 @@ export function RoomDetailPage({ roomSlug, t, onNavigateHome, onSelectRoom, onOp
             </div>
           </div>
 
-          <Reveal variant="fade-up" delay={60} className="detail-spec-strip">
+          <Reveal as="dl" variant="fade-up" delay={60} className="detail-spec-strip">
             <div className="detail-spec-item">
-              <span className="detail-spec-label">{t.roomDetail.specLabels.rate}</span>
-              <strong className="detail-spec-val">
+              <dt className="detail-spec-label">{t.roomDetail.specLabels.rate}</dt>
+              <dd className="detail-spec-val">
                 {room.price} {room.period}
-              </strong>
+              </dd>
             </div>
             <div className="detail-spec-item">
-              <span className="detail-spec-label">{t.roomDetail.specLabels.capacity}</span>
-              <strong className="detail-spec-val">{t.roomDetail.specLabels.capacityShort}</strong>
+              <dt className="detail-spec-label">{t.roomDetail.specLabels.capacity}</dt>
+              <dd className="detail-spec-val">{t.roomDetail.specLabels.capacityShort}</dd>
             </div>
             <div className="detail-spec-item">
-              <span className="detail-spec-label">{t.roomDetail.specLabels.location}</span>
-              <strong className="detail-spec-val">{t.roomDetail.specLabels.locationShort}</strong>
+              <dt className="detail-spec-label">{t.roomDetail.specLabels.location}</dt>
+              <dd className="detail-spec-val">{t.roomDetail.specLabels.locationShort}</dd>
             </div>
             <div className="detail-spec-item">
-              <span className="detail-spec-label">{t.roomDetail.specLabels.included}</span>
-              <strong className="detail-spec-val">{room.includedShort}</strong>
+              <dt className="detail-spec-label">{t.roomDetail.specLabels.included}</dt>
+              <dd className="detail-spec-val">{room.includedShort}</dd>
             </div>
           </Reveal>
 

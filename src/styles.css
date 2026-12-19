@@ -1703,7 +1703,7 @@ button:focus-visible {
 }
 
 .detail-spec-strip {
-  margin-top: 1.5rem;
+  margin: 1.5rem 0 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border: 1px solid var(--vp-cream);
@@ -1733,6 +1733,7 @@ button:focus-visible {
 }
 
 .detail-spec-val {
+  margin: 0;
   font-family: var(--font-heading);
   font-size: 0.9375rem;
   font-weight: 500;
@@ -2364,6 +2365,59 @@ button:focus-visible {
 
 .project-footer-link:hover svg {
   transform: translate(2px, -2px);
+}
+
+.room-comparison-box {
+  margin-top: 2.75rem;
+  padding: 1.75rem;
+  border-radius: 0.875rem;
+  background: var(--vp-cream);
+  border: 1px solid rgba(186, 161, 132, 0.25);
+}
+
+.room-comparison-head {
+  margin-bottom: 1.15rem;
+}
+
+.room-comparison-head h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--vp-dark);
+  margin: 0 0 0.3rem;
+}
+
+.room-comparison-head p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--vp-ink-muted);
+}
+
+.room-comparison-table tbody th {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vp-dark);
+  background: transparent;
+}
+
+.room-comparison-deluxe {
+  font-weight: 600;
+  color: var(--vp-gold-deep);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .room-disclaimer-wrap {
@@ -3517,5 +3571,45 @@ button:focus-visible {
   .scroll-progress-track,
   .welcome-loader {
     display: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Static Pre-Mount / No-JS AEO Snapshot Styling                             */
+/* -------------------------------------------------------------------------- */
+.aeo-snapshot {
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  color: var(--vp-dark);
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+
+.aeo-snapshot h1,
+.aeo-snapshot h2 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.aeo-snapshot table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  background: var(--vp-white);
+  border: 1px solid var(--vp-cream);
+}
+
+.aeo-snapshot th,
+.aeo-snapshot td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--vp-cream);
+  text-align: left;
+}
+
+@media (max-width: 767px) {
+  .room-comparison-box {
+    padding: 1.15rem;
   }
 }

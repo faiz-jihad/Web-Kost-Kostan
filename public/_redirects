@@ -1,5 +1,7 @@
 /sitemap.xml            /sitemap.xml            200
 /robots.txt             /robots.txt             200
+/llms.txt               /llms.txt               200
+/llms-full.txt          /llms-full.txt          200
 /kamar/standar          /kamar/standar/index.html   200
 /kamar/deluxe           /kamar/deluxe/index.html    200
 /kebijakan-booking      /kebijakan-booking/index.html 200

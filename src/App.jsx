@@ -106,6 +106,7 @@ export function App() {
     };
 
     updateMeta('meta[name="description"]', 'content', meta.description);
+    updateMeta('meta[property="og:locale"]', 'content', lang === 'en' ? 'en_US' : 'id_ID');
     updateMeta('meta[property="og:title"]', 'content', meta.title);
     updateMeta('meta[property="og:description"]', 'content', meta.description);
     updateMeta('meta[property="og:url"]', 'content', canonicalUrl);
