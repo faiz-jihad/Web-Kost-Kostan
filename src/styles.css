@@ -2495,6 +2495,7 @@ button:focus-visible {
 
 .policy-table-wrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--vp-white);
   border-radius: 0.625rem;
   border: 1px solid rgba(186, 161, 132, 0.35);
@@ -3969,7 +3970,123 @@ button:focus-visible {
 }
 
 @media (max-width: 767px) {
-  .room-comparison-box {
+  .room-comparison-box,
+  .policy-dp-box {
     padding: 1.15rem;
+    border-radius: 0.75rem;
+  }
+
+  .policy-table {
+    font-size: 0.8125rem;
+  }
+
+  .policy-table th,
+  .policy-table td {
+    padding: 0.65rem 0.72rem;
+    vertical-align: top;
+  }
+
+  .room-comparison-table tbody th {
+    font-size: 0.8125rem;
+    min-width: 7.25rem;
+  }
+
+  .cta-map-toolbar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .nearby-filters {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    padding-bottom: 0.25rem;
+  }
+
+  .nearby-filter-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .floating-wa {
+    right: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    padding: 0.72rem 1.05rem;
+  }
+
+  .detail-gallery-stage {
+    height: clamp(260px, 68vw, 400px);
+  }
+}
+
+@media (max-width: 640px) {
+  .detail-gallery-thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .detail-thumb-btn {
+    padding: 0.45rem;
+    gap: 0.5rem;
+  }
+
+  .detail-thumb-btn img {
+    width: 42px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .detail-thumb-btn strong {
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .detail-thumb-btn span {
+    font-size: 0.65rem;
+  }
+
+  .about-us-actions,
+  .cta-btn-group,
+  .project-actions-row {
+    width: 100%;
+  }
+
+  .about-us-actions .btn-round,
+  .cta-btn-group .btn-round {
+    flex: 1 1 auto;
+  }
+
+  .about-us-actions .btn,
+  .cta-btn-group .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .about-us-pillars-card {
+    padding: 1.35rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .detail-duration-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-duration-pill {
+    min-height: 44px;
+  }
+
+  .about-us-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .about-us-metric-item {
+    border-right: 0;
+    border-bottom: 1px solid rgba(30, 30, 30, 0.1);
+  }
+
+  .about-us-metric-item:last-child {
+    border-bottom: 0;
   }
 }

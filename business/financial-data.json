@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "business_name": "KOST H Royani",
+    "currency": "IDR",
+    "last_updated": "2026-12-20",
+    "data_status": "TEMPLATE_AWAITING_OWNER_INPUT",
+    "note": "Seluruh nilai null wajib diisi dengan data aktual pemilik. Dilarang mengarang angka okupansi, biaya, atau pendapatan."
+  },
+  "rooms": {
+    "standard": {
+      "label": "Kamar Standar",
+      "monthly_rate_idr": 400000,
+      "dp_25_percent_idr": 100000,
+      "remaining_first_month_idr": 300000,
+      "wifi_included": false,
+      "electricity_included": null,
+      "floor": null,
+      "max_occupancy_per_room": 2,
+      "total_units": null,
+      "occupied_units": null,
+      "vacant_units": null
+    },
+    "deluxe": {
+      "label": "Kamar Deluxe (Lantai 2)",
+      "monthly_rate_idr": 600000,
+      "dp_25_percent_idr": 150000,
+      "remaining_first_month_idr": 450000,
+      "wifi_included": true,
+      "electricity_included": true,
+      "wall_mounted_fan": true,
+      "floor": "Lantai 2",
+      "max_occupancy_per_room": 2,
+      "total_units": null,
+      "occupied_units": null,
+      "vacant_units": null
+    }
+  },
+  "lease_discounts_idr": {
+    "1_month": 0,
+    "3_months": 100000,
+    "6_months": 200000,
+    "12_months": 350000
+  },
+  "payment_channels": {
+    "dana_business_available": true,
+    "dana_business_account_name": null,
+    "bank_transfer_bank_name": null,
+    "bank_transfer_account_holder": null,
+    "cash_accepted": null
+  },
+  "monthly_operating_expenses_idr": {
+    "electricity_pln_total": null,
+    "internet_wifi_total": null,
+    "water_pdam_or_pump": null,
+    "cleaning_supplies_and_labor": null,
+    "security_and_waste_dues": null,
+    "routine_maintenance_reserve": null,
+    "marketing_and_ads": null,
+    "other_expenses": null
+  },
+  "actual_performance_tracking": {
+    "reporting_month": null,
+    "actual_gross_revenue_idr": null,
+    "actual_total_expenses_idr": null,
+    "actual_net_operating_income_idr": null,
+    "actual_occupancy_rate_percent": null,
+    "monthly_whatsapp_inquiries": null,
+    "monthly_viewings_completed": null,
+    "monthly_new_bookings": null,
+    "monthly_move_outs": null
+  },
+  "formulas": {
+    "occupancy_rate_percent": "(occupied_units / total_units) * 100",
+    "gross_potential_revenue_idr": "(std_total * 400000) + (dlx_total * 600000)",
+    "actual_monthly_revenue_idr": "(std_occupied * 400000) + (dlx_occupied * 600000) - discounts_amortized",
+    "net_operating_income_idr": "actual_monthly_revenue_idr - total_operating_expenses_idr",
+    "break_even_revenue_idr": "total_fixed_operating_expenses_idr / (1 - variable_cost_ratio)"
+  }
+}
